@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gilded Horizon — Golden-Hour Coastal Flight</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="flight-canvas" aria-label="Gilded Horizon 3D Coastal Flight View"></canvas>
+
+  <div id="ui-root">
+    <!-- Title & Course Selection Menu -->
+    <section id="menu-overlay" class="overlay">
+      <div class="deco-card menu-card">
+        <header class="menu-header">
+          <div>
+            <div class="brand-eyebrow">Aurelia Coast Grand-Tourer Flight</div>
+            <h1 class="brand-title">GILDED HORIZON</h1>
+            <p class="brand-sub">Golden-hour cockpit slalom past Port Solis harbour &amp; Cape Aurelia Lighthouse to the headland runway.</p>
+          </div>
+          <div class="stats-ribbon">
+            <div class="stat-chip"><strong>9</strong><span>Courses</span></div>
+            <div class="stat-chip"><strong>4</strong><span>Times of Day</span></div>
+            <div class="stat-chip"><strong>4</strong><span>Liveries</span></div>
+            <div class="stat-chip"><strong>6</strong><span>Lit Gauges</span></div>
+          </div>
+        </header>
+
+        <div class="section-label">Select Coastal Course (9 Slalom &amp; Approach Routes)</div>
+        <div id="course-grid" class="course-grid"></div>
+
+        <div class="config-row">
+          <div>
+            <div class="section-label">Time of Day &amp; Lighting (4 Variants)</div>
+            <div id="lighting-row" class="pill-group"></div>
+          </div>
+          <div>
+            <div class="section-label">Aircraft Livery (4 Finishes)</div>
+            <div id="livery-row" class="pill-group"></div>
+          </div>
+        </div>
+
+        <footer class="menu-footer">
+          <div class="btn-row">
+            <button id="menu-camera-btn" type="button" class="btn-secondary">VIEW: HERO COCKPIT</button>
+            <button id="menu-help-btn" type="button" class="btn-secondary">CONTROLS [H]</button>
+          </div>
+          <button id="launch-flight-btn" type="button" class="btn-primary">LAUNCH FLIGHT</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="overlay hidden">
+      <div class="deco-card modal-card">
+        <h2 class="modal-title">FLIGHT PAUSED</h2>
+        <p class="modal-body">Adjust view with <strong>C</strong>, hide HUD for cinema photo mode with <strong>P</strong>, or resume your coastal approach.</p>
+        <div class="btn-row">
+          <button id="pause-resume-btn" type="button" class="btn-primary">RESUME FLIGHT</button>
+          <button id="pause-restart-btn" type="button" class="btn-secondary">RESTART [R]</button>
+          <button id="pause-help-btn" type="button" class="btn-secondary">CONTROLS [H]</button>
+          <button id="pause-menu-btn" type="button" class="btn-secondary">COURSE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help & Controls Overlay -->
+    <section id="help-overlay" class="overlay hidden">
+      <div class="deco-card modal-card">
+        <h2 class="modal-title">FLIGHT MANUAL &amp; CONTROLS</h2>
+        <p class="modal-body">Fly smoothly through glowing amber rings along the Aurelia Coast, keep G-loads gentle for maximum Smoothness Bonus, deploy approach flaps near the headland, and touch down softly on Runway 36.</p>
+        <div class="controls-grid">
+          <div class="control-item"><span>Pitch Nose Down / Up</span><span class="control-key">↑/↓ or W/S</span></div>
+          <div class="control-item"><span>Roll Bank Left / Right</span><span class="control-key">←/→ or A/D</span></div>
+          <div class="control-item"><span>Rudder Yaw Left / Right</span><span class="control-key">Q / E</span></div>
+          <div class="control-item"><span>Throttle Up / Down</span><span class="control-key">Shift / Ctrl (+ / -)</span></div>
+          <div class="control-item"><span>Mouse Yoke Steering</span><span class="control-key">Drag or M Toggle</span></div>
+          <div class="control-item"><span>Approach Flaps</span><span class="control-key">F</span></div>
+          <div class="control-item"><span>Cockpit / Chase Camera</span><span class="control-key">C</span></div>
+          <div class="control-item"><span>Photo Mode (Hide UI)</span><span class="control-key">P</span></div>
+          <div class="control-item"><span>Cycle Livery / Time</span><span class="control-key">L / T</span></div>
+          <div class="control-item"><span>Pause / Restart / Mute</span><span class="control-key">Esc / R / N</span></div>
+        </div>
+        <div class="btn-row">
+          <button id="help-close-btn" type="button" class="btn-primary">CLOSE MANUAL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Landing Grade & Score Breakdown Results Overlay -->
+    <section id="results-overlay" class="overlay results-overlay hidden">
+      <div class="deco-card results-card">
+        <div class="results-top">
+          <div id="results-grade" class="grade-medal grade-s">S</div>
+          <div>
+            <div id="results-title" class="results-heading">Gilded Ace Touchdown</div>
+            <div id="results-course-name" class="results-sub">Golden Coast Slalom • Aurelia Bay</div>
+            <div id="results-score" class="results-total">14,850 PTS</div>
+          </div>
+        </div>
+        <div id="results-metrics" class="metrics-list"></div>
+        <div class="btn-row">
+          <button id="results-next-btn" type="button" class="btn-primary">NEXT COURSE</button>
+          <button id="results-retry-btn" type="button" class="btn-secondary">FLY AGAIN [R]</button>
+          <button id="results-menu-btn" type="button" class="btn-secondary">ALL 9 COURSES</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crash Recovery Overlay -->
+    <section id="crash-overlay" class="overlay hidden">
+      <div class="deco-card modal-card">
+        <h2 class="modal-title crash-title">AIRFRAME DAMAGED</h2>
+        <p id="crash-reason" class="modal-body">Terrain impact along the Aurelia Coast.</p>
+        <div class="btn-row">
+          <button id="crash-retry-btn" type="button" class="btn-primary">RETRY COURSE [R]</button>
+          <button id="crash-menu-btn" type="button" class="btn-secondary">COURSE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="photo-toast" class="photo-toast hidden">PHOTO MODE • PRESS [P] TO RESTORE HUD</div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

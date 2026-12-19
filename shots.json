@@ -1,0 +1,32 @@
+{
+  "shots": [
+    {
+      "name": "cover",
+      "url": "game/index.html?shot=cover",
+      "width": 1280,
+      "height": 720,
+      "description": "Hero golden-hour sunset cockpit view over the Aurelia Coast with a glowing amber target ring dead centre ahead beside Cape Aurelia Lighthouse, the headland runway and layered mountain ridges in haze, glittering sea, volumetric cloud banks, 6 lit round amber-backlit gauges, yoke, brass-and-cream nose/propeller, crisp ALT/SPD/HDG HUD, and tasteful title banner."
+    },
+    {
+      "name": "course",
+      "url": "game/index.html?shot=course",
+      "width": 1280,
+      "height": 720,
+      "description": "Chase view showcasing the polished brass-and-cream monoplane banking along the golden coastline past Port Solis Harbour toward the next glowing amber target ring dead ahead, with compact 6-gauge lit brass instrument bar, minimap, and huge readable ALT/SPD/HDG HUD."
+    },
+    {
+      "name": "menu",
+      "url": "game/index.html?shot=menu",
+      "width": 1280,
+      "height": 720,
+      "description": "Art-deco golden-hour title and mission select screen over the sunset coast showing 9 coastal courses, 4 times of day (Dawn/Noon/Dusk/Night), 4 aircraft liveries, and 6 lit gauges."
+    },
+    {
+      "name": "results",
+      "url": "game/index.html?shot=results",
+      "width": 1280,
+      "height": 720,
+      "description": "Landing grade and score breakdown overlay over the live golden-hour headland approach scene, displaying Grade S touchdown, ring accuracy, smoothness bonus, peak G-load, and touchdown vertical speed."
+    }
+  ]
+}
